@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Highway - 3D Racing</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- jQuery is used for buttons, keyboard events, and interface updates. -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">◆</span><div><strong>NEON HIGHWAY</strong><small>ARCADE RACING</small></div></div>
+      <button id="soundBtn" class="icon-btn" aria-label="Toggle sound">🔊 Sound: ON</button>
+    </header>
+
+    <section class="hud" aria-label="Game information">
+      <div class="stat"><span>SCORE</span><strong id="score">000000</strong></div>
+      <div class="stat"><span>SPEED</span><strong><b id="speed">0</b> <small>KM/H</small></strong></div>
+      <div class="stat"><span>DISTANCE</span><strong><b id="distance">0.0</b> <small>KM</small></strong></div>
+    </section>
+
+    <section class="stage-wrap">
+      <canvas id="gameCanvas" width="900" height="600" aria-label="Car racing game"></canvas>
+
+      <div id="startPanel" class="overlay">
+        <div class="panel">
+          <p class="eyebrow">READY, DRIVER?</p>
+          <h1>OWN THE<br><span>HIGHWAY.</span></h1>
+          <p>Dodge traffic, build speed and chase your high score.</p>
+          <button id="startBtn" class="main-btn">START RACE <span>→</span></button>
+          <small>Arrow keys to drive · Space to pause</small>
+        </div>
+      </div>
+
+      <div id="pausePanel" class="overlay hidden">
+        <div class="panel compact">
+          <p class="eyebrow">TAKE A BREATHER</p><h2>PAUSED</h2>
+          <p>Press Space or tap below to continue.</p>
+          <button id="resumeBtn" class="main-btn">RESUME RACE</button>
+        </div>
+      </div>
+
+      <div id="gameOverPanel" class="overlay hidden">
+        <div class="panel compact">
+          <p class="eyebrow">RACE COMPLETE</p><h2>GAME OVER</h2>
+          <p>Your score: <strong id="finalScore">0</strong></p>
+          <button id="restartBtn" class="main-btn">RACE AGAIN ↻</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bottom">
+      <div class="desktop-help"><kbd>←</kbd><kbd>→</kbd> STEER <span>·</span> <kbd>↑</kbd><kbd>↓</kbd> SPEED <span>·</span> <kbd>SPACE</kbd> PAUSE</div>
+      <div class="mobile-controls">
+        <button data-control="left" aria-label="Steer left">←</button>
+        <button data-control="down" aria-label="Slow down">−</button>
+        <button data-control="up" aria-label="Speed up">+</button>
+        <button data-control="right" aria-label="Steer right">→</button>
+      </div>
+      <span class="tip">TIP: Watch the road ahead.</span>
+    </footer>
+  </main>
+</body>
+</html>
